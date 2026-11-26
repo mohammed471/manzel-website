@@ -18,6 +18,7 @@ import {
   getProject,
   getProjects,
   getProjectImageUrl,
+  projectDescription,
   projectLocation,
   projectName,
 } from "@/lib/portfolio";
@@ -54,7 +55,7 @@ export async function generateMetadata({
     locale,
     path: `/portfolio/${project.category}/${project.id}`,
     title: `${projectName(project, locale).text} | ${tMeta("portfolio_title").split(" | ").pop()}`,
-    description: project.description?.slice(0, 160) || tMeta("portfolio_description"),
+    description: projectDescription(project, locale).text.slice(0, 160) || tMeta("portfolio_description"),
     image: project.images[0] ? getProjectImageUrl(project.category, project.id, project.images[0]) : undefined,
     type: "article",
   });
@@ -104,6 +105,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const tHome = await getTranslations("home");
   const name = projectName(project, locale);
   const place = projectLocation(project, locale);
+  const about = projectDescription(project, locale);
   const pageHref = `/portfolio/${project.category}/${project.id}`;
 
   // Info bar: what was entered in the app, in this order; blanks are left out
@@ -188,10 +190,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {/* 3. About / the brief / the solution — beside the enquiry box */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-16">
             <div className="lg:col-span-2 space-y-10">
-              {project.description && (
+              {about.text && (
                 <div>
                   <h2 className="text-xl font-bold text-text-primary mb-4">{t("about_project")}</h2>
-                  <p className="text-text-secondary leading-relaxed whitespace-pre-line">{project.description}</p>
+                  <p lang={about.lang} className="text-text-secondary leading-relaxed whitespace-pre-line">{about.text}</p>
                 </div>
               )}
               {brief && (

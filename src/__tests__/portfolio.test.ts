@@ -211,6 +211,19 @@ describe("projects from the internal app", () => {
     expect([old!.nameEn, old!.kind, old!.duration, old!.materials]).toEqual([undefined, undefined, undefined, undefined]);
   });
 
+  it("reads the English description and falls back to the Arabic marked lang=ar", async () => {
+    const both = { ...apiProject, id: "house-en", description: "بيت من طابقين", description_en: "A two-floor house" };
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ projects: [both, apiProject] }))));
+    const mod = await import("@/lib/portfolio");
+    const p = (await mod.getProject("house-en"))!;
+    expect(p.descriptionEn).toBe("A two-floor house");
+    expect(mod.projectDescription(p, "en")).toEqual({ text: "A two-floor house" });
+    expect(mod.projectDescription(p, "ar")).toEqual({ text: "بيت من طابقين", lang: undefined });
+    const old = (await mod.getProject("villa-kirkuk"))!;
+    expect(old.descriptionEn).toBeUndefined();
+    expect(mod.projectDescription(old, "en")).toEqual({ text: old.description, lang: "ar" });
+  });
+
   it("reads the types and area ranges the app publishes", async () => {
     const filters = {
       types: [{ id: "cafe", category: "interior-design", name_ar: "كافيهات", name_en: "Cafés" }, { name_ar: "بلا معرّف" }],

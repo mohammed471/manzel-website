@@ -47,6 +47,8 @@ export interface PortfolioProject {
   // Case study (internal app, «دراسة الحالة») — absent when not set there
   nameEn?: string;
   locationEn?: string;
+  /** English description («الوصف بالإنجليزية» in the app) — absent when blank there */
+  descriptionEn?: string;
   /** Badge: real photos ("built") or renders ("design") */
   kind?: "built" | "design";
   /** Months */
@@ -111,6 +113,7 @@ function toProject(raw: any): PortfolioProject | null {
     bedrooms: positive(raw.bedrooms),
     nameEn: text(raw.name_en),
     locationEn: text(raw.location_en),
+    descriptionEn: text(raw.description_en),
     kind: raw.kind === "built" || raw.kind === "design" ? raw.kind : undefined,
     duration: positive(raw.duration),
     cost: positive(raw.cost),
@@ -206,6 +209,8 @@ export function bilingual(ar: string, en: string | undefined, locale: string): {
 
 export const projectName = (p: PortfolioProject, locale: string) => bilingual(p.name, p.nameEn, locale);
 export const projectLocation = (p: PortfolioProject, locale: string) => bilingual(p.location, p.locationEn, locale);
+export const projectDescription = (p: PortfolioProject, locale: string) =>
+  bilingual(p.description, p.descriptionEn, locale);
 
 export function getProjectImageUrl(categoryId: string, projectId: string, filename: string): string {
   if (/^https?:\/\//.test(filename) || filename.startsWith("/")) return filename;
