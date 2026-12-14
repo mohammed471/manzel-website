@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "kali-house-r7q4",
+    "title_ar": "بيت كلي",
+    "title_en": "Kali House",
+    "scenes": [
+      { "id": "reception", "name_ar": "الاستقبال", "name_en": "Reception", "image": "/tours/kali-house/reception.webp", "yaw": 0 }
+    ]
+  }
+]

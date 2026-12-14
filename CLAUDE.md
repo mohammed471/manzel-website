@@ -336,6 +336,14 @@ The last feature before development stopped (Oct 2026): a heart saves products, 
 - `BeforeAfterSlider` is a real `role="slider"` (arrow keys follow the screen in RTL, Home/End); the "before" image (design) sits on the start side.
 - Only the hero and the open-book title are display-size; other home headings are `text-3xl md:text-4xl` without a badge (badges: open book, materials, closing CTA).
 
+### 360° tours (`/tour/<slug>`, Dec 2026)
+
+- Unlisted pages the owner sends to a client (WhatsApp): `noindex, nofollow`, not in the sitemap, search or menus. The slug carries a random suffix (`kali-house-r7q4`) so tours can't be guessed; a test enforces it.
+- Data: `src/data/tours.json` (`slug`, `title_ar/en`, `scenes[{id, name_ar/en, image, yaw}]`), read by `src/lib/tours.ts` (`tourSlugs`, `getTour(slug, locale)`). SSG via `generateStaticParams`, `dynamicParams = false`.
+- Images: `public/tours/<tour>/<scene>.webp`, 2:1 equirectangular, **4096 × 2048** (the widest texture iOS Safari takes) WebP q82 (~400 KB). They are an exception to the 300 KB image budget: a 360 needs the pixels, and they load only on the tour page.
+- Viewer: `src/components/tour/PanoViewer.tsx` (client) loads `pannellum` 2.5.6 (npm, imported only there). pannellum.css sizes its container to 100% of the parent, so the height lives on a wrapper. Start field of view ≈75° (narrower on tall phones; 100° stretched the edges — owner's note), max 90°. Several scenes → room buttons that keep the current direction and zoom.
+- Translation namespace `tour`. Adding a tour = a new image in `public/tours/` + an entry in `tours.json`.
+
 ## Styling Rules
 
 ### Color Palette
@@ -415,7 +423,7 @@ Font selection is automatic via `[lang="ar"]` and `[lang="en"]` CSS selectors in
 - Server components: `const t = await getTranslations("namespace")`
 - Client components: `const t = useTranslations("namespace")`
 - Add new keys to BOTH `src/messages/ar.json` and `src/messages/en.json`
-- Translation namespaces: `nav`, `brand`, `home`, `stats`, `products`, `portfolio`, `contact`, `form`, `footer`, `common`, `errors`, `whatsapp`, `metadata`, `testimonials`, `calculator`, `booking`, `faq`, `share`, `about`, `search`, `board`
+- Translation namespaces: `nav`, `brand`, `home`, `stats`, `products`, `portfolio`, `contact`, `form`, `footer`, `common`, `errors`, `whatsapp`, `metadata`, `testimonials`, `calculator`, `booking`, `faq`, `share`, `about`, `search`, `board`, `tour`
 
 ### Links
 - ALWAYS use `Link` from `@/i18n/navigation`, NOT from `next/link`

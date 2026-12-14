@@ -848,5 +848,17 @@
     "slide3_heading": "Your Dream,\nOur Expertise",
     "slide3_description": "End-to-end design and construction — we transform your vision into spaces that define who you are.",
     "scroll_hint": "Scroll to explore"
+  },
+  "tour": {
+    "badge": "360° tour",
+    "meta_title": "{name} | 360° tour | Manzel",
+    "meta_title_plain": "360° tour | Manzel",
+    "meta_description": "Walk around the {name} design in 360°, designed by Manzel.",
+    "hint": "Drag to look around, pinch to zoom",
+    "loading": "Loading the tour…",
+    "error": "The tour didn't load. Please refresh the page.",
+    "viewer_label": "360° design viewer",
+    "cta": "Book a consultation",
+    "note": "A Manzel design image before construction; final colours and materials are chosen with you."
   }
 }
