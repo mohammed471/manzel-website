@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { businessLd, faqLd, projectLd } from "@/lib/jsonLd";
+import { businessLd, faqLd, projectLd, productLd } from "@/lib/jsonLd";
 
 describe("businessLd", () => {
   const ld = businessLd({
@@ -50,5 +50,19 @@ describe("projectLd", () => {
     const ld = projectLd({ name: "شقة", url: "u", images: [], location: "", year: "" });
     expect(ld).not.toHaveProperty("locationCreated");
     expect(ld).not.toHaveProperty("dateCreated");
+  });
+});
+
+describe("productLd", () => {
+  const base = { name: "مقعد معلق", url: "https://x/ar/products/1", images: ["https://img/1.jpg"], description: "سطر\nثاني", sku: "RV-1", category: "قسم الصحيات > مقعد" };
+  it("has no offer while prices are off", () => {
+    const ld = productLd({ ...base, price: null, currency: null });
+    expect(ld["@type"]).toBe("Product");
+    expect(ld).not.toHaveProperty("offers");
+    expect(ld.description).toBe("سطر ثاني");
+    expect(ld.sku).toBe("RV-1");
+  });
+  it("adds the retail price when it is shown", () => {
+    expect(productLd({ ...base, price: 25, currency: "USD" }).offers).toMatchObject({ price: 25, priceCurrency: "USD" });
   });
 });

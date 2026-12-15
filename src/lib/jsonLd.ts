@@ -63,3 +63,34 @@ export function projectLd(p: { name: string; url: string; images: string[]; loca
     ...(p.year && { dateCreated: p.year }),
   };
 }
+
+/**
+ * schema.org Product for a catalogue page. `offers` only while prices are on
+ * (product.price is null otherwise) — never a made-up price or availability.
+ */
+export function productLd(p: {
+  name: string;
+  url: string;
+  images: string[];
+  description: string;
+  sku: string | null;
+  category: string;
+  price: number | null;
+  currency: string | null;
+}) {
+  const description = p.description.replace(/\s+/g, " ").trim().slice(0, 500);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    url: p.url,
+    ...(p.images.length > 0 && { image: p.images }),
+    ...(description && { description }),
+    ...(p.sku && { sku: p.sku }),
+    ...(p.category && { category: p.category }),
+    brand: { "@type": "Brand", name: "MANZEL" },
+    ...(p.price && p.currency && {
+      offers: { "@type": "Offer", price: p.price, priceCurrency: p.currency, url: p.url },
+    }),
+  };
+}

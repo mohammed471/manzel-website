@@ -6,6 +6,8 @@ import { ChevronLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { getCategories, getProduct, getProductImageUrl, getProducts } from "@/lib/api";
 import { coverImage, productTitle, relatedProducts } from "@/lib/catalog";
+import { productLd } from "@/lib/jsonLd";
+import { SITE_URL } from "@/lib/siteUrl";
 import AnimatedSection from "@/components/AnimatedSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ProductDetailView from "@/components/products/ProductDetailView";
@@ -37,7 +39,7 @@ export async function generateMetadata({
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  const { id } = await params;
+  const { id, locale } = await params;
   const [product, products, categories] = await Promise.all([
     getProduct(Number(id)),
     getProducts(),
@@ -55,8 +57,30 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const category = categories.find((c) => c.name === product.category);
   const related = relatedProducts(products, product, 4);
 
+  const { title, code } = productTitle(product);
+  const photos = [product.image, ...product.colors.map((c) => c.image)]
+    .filter((src): src is string => !!src)
+    .map((src) => getProductImageUrl(src));
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            productLd({
+              name: title,
+              url: `${SITE_URL}/${locale}/products/${product.id}`,
+              images: [...new Set(photos)],
+              description: product.details,
+              sku: code,
+              category: [product.category, product.subcategory].filter(Boolean).join(" > "),
+              price: product.price,
+              currency: product.currency,
+            }),
+          ).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Breadcrumb — no dark hero here, so SiteHeader stays solid */}
       <div className="pt-24 md:pt-28 px-4 sm:px-6 lg:px-8">
         <nav aria-label={tCommon("breadcrumb")} className="max-w-7xl mx-auto flex flex-wrap items-center gap-2 text-sm text-text-secondary">
