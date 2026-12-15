@@ -78,7 +78,7 @@ export default async function CategoryPage({ params }: PageProps) {
     <>
       <PageHero
         imageUrl={coverUrl}
-        badge={projects.length > 0 ? t("projects_count", { count: projects.length }) : t("coming_soon")}
+        badge={projects.length > 0 ? t("projects_count", { count: projects.length, n: String(projects.length) }) : t("coming_soon")}
         title={translatedName}
         description={translatedDesc}
         breadcrumb={

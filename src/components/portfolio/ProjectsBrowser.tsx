@@ -154,7 +154,7 @@ export default function ProjectsBrowser({ projects, types, areaBounds }: Project
             )}
             <div className="flex min-h-11 flex-wrap items-center justify-between gap-3 border-t border-secondary-dark/30 pt-4">
               <p aria-live="polite" className="text-sm font-medium text-text-secondary">
-                {t("projects_count", { count: filtered.length })}
+                {t("projects_count", { count: filtered.length, n: String(filtered.length) })}
               </p>
               {activeCount > 0 && (
                 <button type="button" onClick={clear} className={buttonClasses("ghost")}>

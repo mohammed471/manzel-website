@@ -212,7 +212,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
             <aside className="lg:col-span-1">
               <div className="bg-surface rounded-3xl p-6 lg:sticky lg:top-28">
-                <p className="text-sm text-text-secondary">{t("images_count", { count: allImages.length })}</p>
+                <p className="text-sm text-text-secondary">{t("images_count", { count: allImages.length, n: String(allImages.length) })}</p>
                 <a
                   href={`https://wa.me/${tSite("whatsapp")}?text=${whatsappMessage}`}
                   target="_blank"

@@ -32,7 +32,7 @@ export default async function MaterialsSection({ materials, productCount }: { ma
           </span>
           <h2 className="reveal reveal-fadeIn mt-4 text-3xl md:text-4xl text-primary leading-tight">{t("materials_title")}</h2>
           {productCount > 0 && (
-            <p className="mt-3 text-text-secondary md:text-lg">{t("materials_count", { count: productCount.toLocaleString("en-US") })}</p>
+            <p className="mt-3 text-text-secondary md:text-lg">{t("materials_count", { count: productCount, n: productCount.toLocaleString("en-US") })}</p>
           )}
         </div>
         <div className="flex flex-wrap gap-3">

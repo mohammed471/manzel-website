@@ -44,7 +44,7 @@ export default async function PortfolioPage({
       id: c.id,
       title: t(`cat_${key}`),
       description: t(`cat_${key}_desc`),
-      count: t("projects_count", { count: projects.length }),
+      count: t("projects_count", { count: projects.length, n: String(projects.length) }),
       imageUrl: first ? getProjectImageUrl(c.id, first.id, first.images[0] || "cover.jpg") : null,
     };
   });
