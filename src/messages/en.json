@@ -506,6 +506,7 @@
     "project_plans": "Plans & Engineering Designs",
     "location": "Location / City",
     "location_placeholder": "e.g., Kirkuk",
+    "date_unavailable": "This day is no longer available. Pick another day (we are closed on Fridays).",
     "preferred_date": "Preferred Date",
     "preferred_time": "Preferred Time",
     "preferred_time_placeholder": "Select time",

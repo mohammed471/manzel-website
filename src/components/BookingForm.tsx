@@ -8,6 +8,7 @@ import { trackGA4Event, trackFBEvent } from "@/lib/analytics";
 import { generateICS, downloadICS } from "@/lib/ics";
 import CalendarPicker from "@/components/CalendarPicker";
 import { normalizeIraqiPhone } from "@/lib/phone";
+import { baghdadTodayKey, isBookableDay } from "@/lib/bookingDate";
 
 export default function BookingForm() {
   const t = useTranslations("booking");
@@ -41,6 +42,9 @@ export default function BookingForm() {
     }
     if (!formData.projectType.trim()) {
       newErrors.projectType = t("project_type_required");
+    }
+    if (formData.preferredDate && !isBookableDay(formData.preferredDate, baghdadTodayKey())) {
+      newErrors.preferredDate = t("date_unavailable");
     }
 
     setErrors(newErrors);

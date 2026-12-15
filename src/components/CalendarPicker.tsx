@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { toDateKey } from "@/lib/dateKey";
+import { baghdadTodayKey, isBookableDay } from "@/lib/bookingDate";
 
 interface CalendarPickerProps {
   value: string | null;
@@ -17,33 +18,12 @@ function getDaysInMonth(year: number, month: number): number {
   return new Date(year, month + 1, 0).getDate();
 }
 
-function isFriday(date: Date): boolean {
-  return date.getDay() === 5;
-}
+const noSubscribe = () => () => {};
 
-function isPast(date: Date): boolean {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const check = new Date(date);
-  check.setHours(0, 0, 0, 0);
-  return check < today;
-}
-
-function isToday(date: Date): boolean {
-  const today = new Date();
-  return (
-    date.getFullYear() === today.getFullYear() &&
-    date.getMonth() === today.getMonth() &&
-    date.getDate() === today.getDate()
-  );
-}
-
-function isSameDate(a: Date, b: Date): boolean {
-  return (
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  );
+/** "YYYY-MM-DD" → first of that month. */
+function monthOf(key: string): Date {
+  const [y, m] = key.split("-").map(Number);
+  return new Date(y, m - 1, 1);
 }
 
 export default function CalendarPicker({
@@ -57,14 +37,14 @@ export default function CalendarPicker({
   const t = useTranslations("booking");
   const isArabic = locale === "ar";
 
-  const initialMonth = value
-    ? new Date(value + "T00:00:00")
-    : new Date();
-  const [currentMonth, setCurrentMonth] = useState(
-    new Date(initialMonth.getFullYear(), initialMonth.getMonth(), 1)
-  );
+  // Today in Baghdad, read in the browser only: the page is prerendered, so a
+  // date taken at build time would leave past days open. Until hydration
+  // (null) every day renders disabled.
+  const todayKey = useSyncExternalStore(noSubscribe, () => baghdadTodayKey(), () => null);
 
-  const selectedDate = value ? new Date(value + "T00:00:00") : null;
+  const [viewMonth, setViewMonth] = useState<Date | null>(null);
+  const currentMonth =
+    viewMonth ?? (value ? monthOf(value) : todayKey ? monthOf(todayKey) : monthOf(toDateKey(new Date())));
 
   const year = currentMonth.getFullYear();
   const month = currentMonth.getMonth();
@@ -95,28 +75,26 @@ export default function CalendarPicker({
   }).format(currentMonth);
 
   // Can't navigate to past months
-  const now = new Date();
-  const canGoPrev =
-    year > now.getFullYear() ||
-    (year === now.getFullYear() && month > now.getMonth());
+  const todayMonth = todayKey ? monthOf(todayKey) : null;
+  const canGoPrev = !!todayMonth && currentMonth > todayMonth;
 
   function goToPrevMonth() {
     if (!canGoPrev) return;
-    setCurrentMonth(new Date(year, month - 1, 1));
+    setViewMonth(new Date(year, month - 1, 1));
   }
 
   function goToNextMonth() {
-    setCurrentMonth(new Date(year, month + 1, 1));
+    setViewMonth(new Date(year, month + 1, 1));
   }
 
-  function isDisabled(date: Date): boolean {
-    return isPast(date) || (disableFridays && isFriday(date));
+  function isDisabled(key: string): boolean {
+    return !todayKey || !isBookableDay(key, todayKey, disableFridays);
   }
 
   function handleDayClick(day: number) {
-    const date = new Date(year, month, day);
-    if (isDisabled(date)) return;
-    onChange(toDateKey(date));
+    const key = toDateKey(new Date(year, month, day));
+    if (isDisabled(key)) return;
+    onChange(key);
   }
 
   return (
@@ -206,10 +184,10 @@ export default function CalendarPicker({
           {/* Day cells */}
           {Array.from({ length: daysInMonth }).map((_, i) => {
             const day = i + 1;
-            const date = new Date(year, month, day);
-            const disabled = isDisabled(date);
-            const today = isToday(date);
-            const selected = selectedDate ? isSameDate(date, selectedDate) : false;
+            const key = toDateKey(new Date(year, month, day));
+            const disabled = isDisabled(key);
+            const today = key === todayKey;
+            const selected = key === value;
 
             return (
               <button

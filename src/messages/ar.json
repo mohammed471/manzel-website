@@ -506,6 +506,7 @@
     "project_plans": "الخرائط والتصاميم الهندسية",
     "location": "الموقع / المدينة",
     "location_placeholder": "مثال: كركوك",
+    "date_unavailable": "هذا اليوم لم يعد متاحاً. اختر يوماً آخر (لا نستقبل أيام الجمعة).",
     "preferred_date": "التاريخ المفضل",
     "preferred_time": "الوقت المفضل",
     "preferred_time_placeholder": "اختر الوقت",
