@@ -114,7 +114,8 @@ function toProject(raw: any): PortfolioProject | null {
     nameEn: text(raw.name_en),
     locationEn: text(raw.location_en),
     descriptionEn: text(raw.description_en),
-    kind: raw.kind === "built" || raw.kind === "design" ? raw.kind : undefined,
+    // Renders are never shown as built work: anything not marked «منفّذ» is a design.
+    kind: raw.kind === "built" ? "built" : "design",
     duration: positive(raw.duration),
     cost: positive(raw.cost),
     challengeAr: text(raw.challenge_ar),

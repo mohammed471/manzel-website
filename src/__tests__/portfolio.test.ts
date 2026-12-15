@@ -208,7 +208,7 @@ describe("projects from the internal app", () => {
       nameEn: "250 m² house", locationEn: undefined, kind: "built", duration: 7, cost: 171.6,
       challengeAr: "بيت لعائلة", solutionEn: undefined, materials: [12, 45] });
     const old = await mod.getProject("villa-kirkuk");
-    expect([old!.nameEn, old!.kind, old!.duration, old!.materials]).toEqual([undefined, undefined, undefined, undefined]);
+    expect([old!.nameEn, old!.kind, old!.duration, old!.materials]).toEqual([undefined, "design", undefined, undefined]);
   });
 
   it("reads the English description and falls back to the Arabic marked lang=ar", async () => {
