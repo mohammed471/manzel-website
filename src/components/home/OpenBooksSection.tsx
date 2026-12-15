@@ -46,7 +46,10 @@ export default async function OpenBooksSection({ story }: { story?: StoryMonth[]
 
         <AnimatedSection delay={0.1}>
           <div className={cn(surfaceClasses("white"), "p-6 md:p-8")}>
-            <p className="text-sm font-bold text-text-secondary">
+            <span className="inline-flex rounded-full bg-accent/10 px-3 py-1 text-xs md:text-sm font-bold text-accent">
+              {t("openbooks_example")}
+            </span>
+            <p className="mt-3 text-sm font-bold text-text-secondary">
               {t("openbooks_case", { area: String(SHOWCASE.plotM2), floors: SHOWCASE.floors, n: String(SHOWCASE.floors) })}
             </p>
 
@@ -77,6 +80,7 @@ export default async function OpenBooksSection({ story }: { story?: StoryMonth[]
                 <dd className="mt-1 text-2xl font-bold text-primary">{t("openbooks_months", { n: String(SHOWCASE.months) })}</dd>
               </div>
             </dl>
+            <p className="mt-4 text-xs text-text-secondary">{t("openbooks_example_note")}</p>
           </div>
         </AnimatedSection>
       </div>

@@ -109,7 +109,9 @@
     "openbooks_duration": "مدة التنفيذ",
     "openbooks_months": "{n} أشهر",
     "openbooks_amount": "{amount} د.ع",
-    "openbooks_button": "شاهد مشروعاً كما يراه زبوننا"
+    "openbooks_button": "شاهد مثالاً توضيحياً لصفحة الزبون",
+    "openbooks_example": "مثال توضيحي",
+    "openbooks_example_note": "أرقام مثال توضيحي لشرح طريقة العرض، وليست لمشروع زبون."
   },
   "stats": {
     "products_label": "منتج متوفر",

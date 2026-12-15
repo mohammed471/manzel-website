@@ -109,7 +109,9 @@
     "openbooks_duration": "Build time",
     "openbooks_months": "{n} months",
     "openbooks_amount": "IQD {amount}",
-    "openbooks_button": "See a project as our client sees it"
+    "openbooks_button": "See an illustrative client page",
+    "openbooks_example": "Illustrative example",
+    "openbooks_example_note": "Figures from an illustrative example of how it is shown, not a client's project."
   },
   "stats": {
     "products_label": "Products Available",
