@@ -45,4 +45,10 @@ describe("auditProducts", () => {
     expect(issuesOf(rows, 2)).toContain("duplicate_name");
     expect(issuesOf(rows, 3)).not.toContain("duplicate_name");
   });
+  it("flags products with no category", () => {
+    const rows = auditProducts([p(1, "مقعد", { cat_name: null }), p(2, "طاولة", { cat_name: " " }), p(3, "كرسي")]);
+    expect(issuesOf(rows, 1)).toContain("no_category");
+    expect(issuesOf(rows, 2)).toContain("no_category");
+    expect(issuesOf(rows, 3)).not.toContain("no_category");
+  });
 });

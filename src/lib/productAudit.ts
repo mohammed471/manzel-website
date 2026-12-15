@@ -17,7 +17,8 @@ export type Issue =
   | "internal_note"
   | "no_image"
   | "duplicate_image"
-  | "duplicate_name";
+  | "duplicate_name"
+  | "no_category";
 
 export interface AuditRow {
   id: number;
@@ -56,6 +57,8 @@ export function auditProducts(products: AuditProduct[]): AuditRow[] {
     if (!p.image_path) issues.push("no_image");
     else if ((images.get(p.image_path) ?? 0) > 1) issues.push("duplicate_image");
     if ((names.get(normalizeName(p.name)) ?? 0) > 1) issues.push("duplicate_name");
+    // not on any category page of the catalogue (the all-products count is higher than the categories' sum)
+    if (!p.cat_name?.trim()) issues.push("no_category");
     for (const issue of issues) rows.push({ id: p.id, name: p.name, category: p.cat_name ?? "", issue });
   }
   return rows;
