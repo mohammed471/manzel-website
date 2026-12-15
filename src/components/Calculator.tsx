@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { trackFBCustom, trackGA4Event } from "@/lib/analytics";
 import { Explain, OfferForm, OptionCard, Section, Segmented } from "@/components/calc/CalcUI";
 import { useLocale, useTranslations } from "next-intl";
 import { SITE_URL } from "@/lib/siteUrl";
@@ -140,6 +141,21 @@ export default function Calculator({ pricing }: { pricing: CalculatorPricing }) 
     [build, designServices, plotArea, facadeLength, floors, level, commercial, renovation, outsideKirkuk, withKitchen, pricing],
   );
   const hasResult = estimate.lines.length > 0;
+
+  // One `calculator_estimate` per visit to the page, the first time the visitor's own
+  // choices (or a shared link) give an estimate — not for the defaults on load.
+  const inputsKey = estimateToQuery(inputs);
+  const firstInputs = useRef<string | null>(null);
+  useEffect(() => {
+    if (firstInputs.current === null) {
+      firstInputs.current = inputsKey;
+      return;
+    }
+    if (firstInputs.current === "sent" || !hasResult || inputsKey === firstInputs.current) return;
+    firstInputs.current = "sent";
+    trackGA4Event("calculator_estimate", { build: build ?? "none", level });
+    trackFBCustom("CalculatorEstimate", { build: build ?? "none", level });
+  }, [inputsKey, hasResult, build, level]);
   // Design-only estimates have no range (low === high): show one number, in
   // thousands when it is under a million, instead of "2.3 – 2.3".
   const single = estimate.low === estimate.high ? splitAmount(estimate.high) : null;
@@ -688,7 +704,7 @@ function ResultCard({
           {t("whatsapp_cta")}
         </a>
         {offerOpen ? (
-          <OfferForm message={leadMessage} onClose={() => setOfferOpen(false)} />
+          <OfferForm lead="calculator_offer" message={leadMessage} onClose={() => setOfferOpen(false)} />
         ) : (
           <button
             type="button"

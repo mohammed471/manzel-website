@@ -5,13 +5,22 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Check, ChevronDown, Info, type LucideIcon } from "lucide-react";
 import { submitContact } from "@/lib/api";
+import { trackLead } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import PrivacyNote from "@/components/PrivacyNote";
 
 // Building blocks shared by the cost and area calculators (same look, same
 // lead form — which posts to the internal app's contact messages).
 
-export function OfferForm({ message, onClose }: { message: string; onClose: () => void }) {
+export function OfferForm({
+  message,
+  onClose,
+  lead,
+}: {
+  message: string;
+  onClose: () => void;
+  lead: "calculator_offer" | "area_offer";
+}) {
   const t = useTranslations("calculator");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -33,6 +42,7 @@ export function OfferForm({ message, onClose }: { message: string; onClose: () =
         e.preventDefault();
         setStatus("sending");
         const res = await submitContact({ name: name.trim(), phone: phone.trim(), email: "", message });
+        if (res.success) trackLead(lead);
         setStatus(res.success ? "sent" : "error");
       }}
     >

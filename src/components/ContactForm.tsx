@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { submitContact } from "@/lib/api";
 import { normalizeIraqiPhone } from "@/lib/phone";
-import { trackGA4Event, trackFBEvent } from "@/lib/analytics";
+import { trackGA4Event, trackLead } from "@/lib/analytics";
 import PrivacyNote from "@/components/PrivacyNote";
 
 interface FormData {
@@ -70,7 +70,7 @@ export default function ContactForm() {
 
       if (result.success) {
         trackGA4Event("contact_submit");
-        trackFBEvent("Contact");
+        trackLead("contact");
         setSuccess(true);
         setFormData({ name: "", phone: "", email: "", message: "" });
         setErrors({});

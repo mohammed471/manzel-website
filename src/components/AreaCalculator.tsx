@@ -281,7 +281,7 @@ export default function AreaCalculator({ factors, links }: { factors: AreaFactor
               {t("whatsapp_cta")}
             </a>
             {offerOpen ? (
-              <OfferForm message={t("lead_message", { summary })} onClose={() => setOfferOpen(false)} />
+              <OfferForm lead="area_offer" message={t("lead_message", { summary })} onClose={() => setOfferOpen(false)} />
             ) : (
               <button
                 type="button"

@@ -1,4 +1,5 @@
 import Script from "next/script";
+import AnalyticsEvents from "@/components/AnalyticsEvents";
 
 export default function Analytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
@@ -6,6 +7,7 @@ export default function Analytics() {
 
   return (
     <>
+      {(gaId || fbPixelId) && <AnalyticsEvents />}
       {/* Google Analytics 4 */}
       {gaId && (
         <>
