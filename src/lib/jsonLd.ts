@@ -88,7 +88,6 @@ export function productLd(p: {
     ...(description && { description }),
     ...(p.sku && { sku: p.sku }),
     ...(p.category && { category: p.category }),
-    brand: { "@type": "Brand", name: "MANZEL" },
     ...(p.price && p.currency && {
       offers: { "@type": "Offer", price: p.price, priceCurrency: p.currency, url: p.url },
     }),
