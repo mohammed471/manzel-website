@@ -163,7 +163,10 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         </div>
       </section>
 
-      <ClosingCTA title={t("inquiry_hint")} />
+      <ClosingCTA
+        title={t("inquiry_hint")}
+        whatsapp={{ label: t("whatsapp_inquiry"), message: t("inquiry_whatsapp_msg") }}
+      />
     </>
   );
 }

@@ -157,6 +157,7 @@
     "page_label": "Page {page}",
     "pagination": "Pagination",
     "uncategorized": "Other products",
+    "inquiry_whatsapp_msg": "Hello, I'd like to ask about a product on your website.\nProduct name: \nColour: ",
     "inquiry_hint": "Send us the product and color, and we'll reply with price and availability.",
     "category_label": "Category",
     "subcategory_label": "Type",

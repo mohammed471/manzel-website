@@ -157,6 +157,7 @@
     "page_label": "صفحة {page}",
     "pagination": "التنقل بين الصفحات",
     "uncategorized": "منتجات أخرى",
+    "inquiry_whatsapp_msg": "مرحباً، أستفسر عن منتج من موقعكم.\nاسم المنتج: \nاللون: ",
     "inquiry_hint": "أرسل لنا اسم المنتج واللون، وسنرد عليك بالسعر والتوفر.",
     "category_label": "القسم",
     "subcategory_label": "الفئة",
