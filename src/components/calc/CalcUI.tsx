@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Check, ChevronDown, Info, type LucideIcon } from "lucide-react";
 import { submitContact } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import PrivacyNote from "@/components/PrivacyNote";
 
 // Building blocks shared by the cost and area calculators (same look, same
 // lead form — which posts to the internal app's contact messages).
@@ -79,6 +80,7 @@ export function OfferForm({ message, onClose }: { message: string; onClose: () =
           {t("close")}
         </button>
       </div>
+      <PrivacyNote />
     </form>
   );
 }

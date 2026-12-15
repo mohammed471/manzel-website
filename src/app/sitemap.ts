@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : []),
     { path: "/about", changeFrequency: "yearly", priority: 0.6 },
     { path: "/color-picker", changeFrequency: "yearly", priority: 0.5 },
+    { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const entries: MetadataRoute.Sitemap = staticRoutes.flatMap((r) =>

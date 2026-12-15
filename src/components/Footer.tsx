@@ -133,8 +133,11 @@ export default async function Footer({ hasTestimonials }: { hasTestimonials: boo
             </div>
           </div>
 
-          <div className="mt-14 pt-6 border-t border-white/10 text-center sm:text-start">
+          <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="text-xs text-white/60">{t("copyright", { year: new Date().getFullYear() })}</p>
+            <Link href="/privacy" className="text-xs text-white/60 transition-colors hover:text-white">
+              {t("privacy")}
+            </Link>
           </div>
         </div>
       </div>

@@ -308,14 +308,16 @@
     "quick_links": "Quick Links",
     "contact_us": "Contact Us",
     "copyright": "© {year} Manzel. All Rights Reserved",
-    "company_description": "MANZEL is a design and build company in Kirkuk. Our engineering office, materials showroom and construction team work under one roof — one partner from the floor plan to the keys."
+    "company_description": "MANZEL is a design and build company in Kirkuk. Our engineering office, materials showroom and construction team work under one roof — one partner from the floor plan to the keys.",
+    "privacy": "Privacy Policy"
   },
   "common": {
     "back_to_home": "Back to Home",
     "home": "Home",
     "scroll_to_top": "Scroll to top",
     "skip_to_content": "Skip to content",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "privacy_note": "We use your details only to reply to your request — <link>Privacy Policy</link>."
   },
   "errors": {
     "page_not_found": "Page Not Found",
@@ -852,5 +854,28 @@
     "slide3_heading": "Your Dream,\nOur Expertise",
     "slide3_description": "End-to-end design and construction — we transform your vision into spaces that define who you are.",
     "scroll_hint": "Scroll to explore"
+  },
+  "privacy": {
+    "meta_title": "Privacy Policy | Manzel",
+    "meta_description": "What the Manzel website collects, where it goes, who sees it and how to ask for it to be deleted.",
+    "badge": "Privacy",
+    "title": "Privacy Policy",
+    "intro": "We collect the least we need to reply to you. Here is what we collect, where it goes, who sees it and how to ask for it to be deleted.",
+    "updated": "Last updated: 15 December 2026",
+    "s1_title": "What we collect",
+    "s1_body": "The contact form and the calculators' quote request: your name, phone number, email if you give one, and your message.\nThe consultation booking: your name, phone number, email if you give one, project type, area, preferred day and time, and your notes.\nWe never ask for payment details and we don't create an account for you.",
+    "s2_title": "Where your data goes",
+    "s2_body": "It is sent over an encrypted connection (HTTPS) to Manzel's internal system and stored in its database on our hosting provider's servers (Render).\nManzel's management is notified of each new request so we can get back to you.",
+    "s3_title": "Who sees it",
+    "s3_body": "Only Manzel's management. We don't sell or give your data to anyone, and we use it only to reply to your request and follow it up.\nIf you message us on WhatsApp or call us, that conversation is also covered by WhatsApp's or your phone company's policy.",
+    "s4_title": "Analytics and ads",
+    "s4_body": "We use Google Analytics and Meta Pixel to learn how many people visit, which pages they open, whether they sent a request or tapped WhatsApp or call, and to measure our ads on Facebook and Instagram.\nThese tools set cookies in your browser. We never send them your name, number or message.\nYou can block them in your browser's privacy settings or with an ad blocker; the site keeps working.",
+    "s5_title": "What stays in your browser",
+    "s5_body": "«My board» (the products and projects you save) and your recent searches are kept in your browser and never reach us, unless you send us your board yourself.\nClear this site's data in your browser to remove them.",
+    "s6_title": "Deleting your data",
+    "s6_body": "We keep your request for as long as we need it to follow it up. To see your data or have it deleted from our system, message us on WhatsApp or by email; we delete it and confirm.",
+    "contact_whatsapp": "Message us on WhatsApp",
+    "contact_email": "Email us",
+    "whatsapp_msg": "Hello, I'd like my data sent through the Manzel website deleted.\nName: \nPhone number: "
   }
 }

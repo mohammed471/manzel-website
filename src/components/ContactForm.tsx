@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { submitContact } from "@/lib/api";
 import { normalizeIraqiPhone } from "@/lib/phone";
 import { trackGA4Event, trackFBEvent } from "@/lib/analytics";
+import PrivacyNote from "@/components/PrivacyNote";
 
 interface FormData {
   name: string;
@@ -210,6 +211,7 @@ export default function ContactForm() {
           t("submit")
         )}
       </button>
+      <PrivacyNote className="text-center" />
     </form>
   );
 }

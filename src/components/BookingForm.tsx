@@ -9,6 +9,7 @@ import { generateICS, downloadICS } from "@/lib/ics";
 import CalendarPicker from "@/components/CalendarPicker";
 import { normalizeIraqiPhone } from "@/lib/phone";
 import { baghdadTodayKey, isBookableDay } from "@/lib/bookingDate";
+import PrivacyNote from "@/components/PrivacyNote";
 
 export default function BookingForm() {
   const t = useTranslations("booking");
@@ -389,6 +390,7 @@ export default function BookingForm() {
           t("submit")
         )}
       </button>
+      <PrivacyNote className="text-center" />
     </form>
   );
 }
